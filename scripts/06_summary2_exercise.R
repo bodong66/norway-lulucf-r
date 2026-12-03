@@ -15,9 +15,10 @@ source(here("R", "read_summary2.R"))
 # ---------------------------------------------------------------------------
 # 0. Build the long table
 # ---------------------------------------------------------------------------
-# One folder per submission. The 2026 files are in data-raw/ (as before).
-# Optional: put the 2025 submission in data-raw/crt_2025/ to compare reporting years.
-summary2 <- read_summary2_folder(here("data-raw"))
+# One folder per submission: data-raw/crt_2026/ (required) and
+# data-raw/crt_2025/ (optional, used in task 6 to compare reporting years).
+summary2 <- read_summary2_folder(here("data-raw", "crt_2026"))
+stopifnot("No CRT files found in data-raw/crt_2026" = nrow(summary2) > 0)
 
 if (dir.exists(here("data-raw", "crt_2025"))) {
   summary2 <- bind_rows(summary2, read_summary2_folder(here("data-raw", "crt_2025")))
@@ -62,7 +63,7 @@ summary2 |>
 # ---------------------------------------------------------------------------
 # Task 3: sector totals (all gases), 1990 vs latest year
 # ---------------------------------------------------------------------------
-latest <- 2026
+latest <- max(summary2$reporting_year)   # the newest submission in the data
 
 sectors <- summary2 |>
   filter(reporting_year == latest, level == 1, ghg == "Total", !is.na(value))

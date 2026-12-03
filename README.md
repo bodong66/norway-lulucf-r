@@ -155,6 +155,17 @@ from Miljødirektoratet (own calculations);
 - **Uncertainty.** The Norwegian Environment Agency notes that municipal
   estimates of land-use change and the related emissions are uncertain.
 
+## Follow-up to the R exercise (NIBIO interview, 2 December 2026)
+
+In the interview I explored an internal CRT extraction (Summary 2) and solved
+the first task. The extraction is not public, so I rebuilt a similar long table
+from the public CRT files (`R/read_summary2.R`) and continued with tasks I
+defined myself (`scripts/06_summary2_exercise.R`). Tests in
+`tests/testthat/test-summary2-qa.R` check that the sectors sum to the national
+total and that LULUCF in Summary 2 matches Table 4.
+
+
+
 ## Author
 
 Bo Dong. Licensed under the MIT License.
